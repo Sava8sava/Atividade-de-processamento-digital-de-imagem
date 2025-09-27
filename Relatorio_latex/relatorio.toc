@@ -1,0 +1,14 @@
+\babel@toc {brazil}{}\relax 
+\contentsline {section}{\numberline {1}Introdução}{2}{section.1}%
+\contentsline {section}{\numberline {2}Fundamentação Teórica}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Histograma de Imagem}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Equalização de Histograma}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Especificação de Histograma}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Metodologia}{2}{section.3}%
+\contentsline {section}{\numberline {4}Código Implementado}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Classe \texttt {Histograma}}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Classe \texttt {Equalização}}{4}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Classe \texttt {Especificação}}{4}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Resultados}{5}{section.5}%
+\contentsline {section}{\numberline {6}Conclusão}{7}{section.6}%
+\contentsline {section}{\numberline {7}Referências}{8}{section.7}%

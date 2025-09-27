@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper]{article}
+
+% Pacotes básicos
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+  \usepackage{caption}
+  \usepackage{float}
+  \usepackage{amsmath, amssymb}
+  \usepackage{hyperref}
+  \usepackage{geometry}
+  \geometry{a4paper, top=3cm, bottom=2.5cm, left=3cm, right=2.5cm}
+
+  \begin{document}
+
+  % ---------- CAPA ----------
+  \begin{titlepage}
+      \centering
+      {\large \textbf{UNIVERSIDADE FEDERAL DO PIAUÍ} \par}
+      \vspace{0.3cm}
+      {\large CENTRO DE CIÊNCIAS DA NATUREZA \par}
+      \vspace{0.3cm}
+      {\large DISCIPLINA PROCESSAMENTO DIGITAL DE IMAGENS \par}
+      \vspace{0.3cm}
+      {\large BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO \par}
+      \vspace{0.3cm}
+      {\large PROFESSOR KELSON ROMULO TEIXEIRA AIRES \par}
+      
+      \vspace {4cm} % ocupa espaço flexível até o centro
+      
+      {\large \textbf{FELIPE GABRIEL SOARES RODRIGUES} \par}
+      \vspace{2cm}
+      
+      {\Large \textbf{EQUALIZAÇÃO DE HISTOGRAMA} \par}
+      
+      \vspace{8cm} % empurra para baixo cidade e ano
+      
+      {\large TERESINA – PI \par}
+      {\large 2025 \par}
+  \end{titlepage}
+  % ---------- FIM CAPA ----------
+
+  \newpage
+
+  \tableofcontents
+  \newpage
+
+  \section{Introdução}
+
+  O histograma é uma das ferramentas mais importantes na área de Processamento Digital De Imagens, fornecendo uma repreesentação gráfica da distribição estatistica dos niveis de intensidade e por consequência uma compreensão de caracteristicas da imagem como contraste, brilho, dominância de tons.
+
+  Técnicas de manipulação de histograma, como a equalização e a especificação, permitem a realocação da distribuição dos níveis de intensidade com o objetivo de melhorar características visuiais, ajustando o contraste e realcando detalhes. 
+
+  Este relatório descreve a implementação na linguagem Python,de um algoritmo de geração de histogramas, alem de dois algoritmos fundamentais: Equalização de histograma e especificação de histograma.
+
+  \section{Fundamentação Teórica}
+  \subsection{Histograma de Imagem}
+  O histograma de uma imagem descreve a distribuição das intensidades de pixels
+  (0 a 255 em imagens de 8 bits em escala de cinza). Ele é uma ferramenta básica
+  para analisar o contraste e a qualidade da imagem.
+
+  \subsection{Equalização de Histograma}
+  A equalização de histograma consiste em redistribuir os níveis de intensidade
+  da imagem para expandir a faixa dinâmica e melhorar o contraste visual, entretato pode não ser muito efetivo para imagens que já tem um bom contraste, podendo até afetar sua qualidade.
+
+  \subsection{Especificação de Histograma}
+  A especificação de histograma, ou matching, é um processo no qual uma imagem
+  tem seu histograma ajustado para se assemelhar ao histograma de outra imagem
+  de referência.
+
+  \section{Metodologia}
+  A implementação foi realizada em Python, utilizando um paradigma orientado a
+  objetos. Foram criadas três classes principais:
+
+  \begin{itemize}
+      \item \textbf{Histograma:} 
+      Responsável por calcular e armazenar o histograma da imagem. 
+      Utiliza a biblioteca \texttt{Pillow} para converter a imagem em uma matriz de pixels, 
+      que é transformada em um array unidimensional. 
+      Em seguida, esse array passa por uma função de iteração que conta a frequência 
+      de cada intensidade, resultando no histograma.
+      
+      \item \textbf{Equalização:} 
+      Responsável por aplicar a equalização de histograma.Contém métodos que:
+      \begin{itemize}
+          \item Calculam a função de transformação acumulando a distribuição de probabilidades dos níveis de cinza;
+          \item Aplicam a transformação nos pixels da imagem (\texttt{equalizar\_histograma});
+          \item Geram a nova imagem equalizada (\texttt{criar\_imagem\_equalizada});
+          \item Calculam o histograma da imagem resultante (\texttt{calcular\_histograma}).
+      \end{itemize}
+      
+      \item \textbf{Especificação:} 
+      Responsável por ajustar o histograma da imagem original para se aproximar 
+      do histograma de uma imagem alvo. 
+      Inclui métodos que:
+      \begin{itemize}
+          \item Calculam a especificação de histograma comparando a CDF da imagem original 
+                com a CDF da imagem alvo(\texttt{calcular\_especificacao});
+          \item Aplicam a transformação obtida para gerar a imagem especificada 
+                
+            (\texttt{aplicar\_especificacao}).
+      \end{itemize}
+      
+      \item \textbf{Main:} 
+      Classe utilizada para organizar a execução do código, instanciar os objetos das outras classes 
+      e gerar as visualizações (imagens e histogramas).
+  \end{itemize}
+
+  \section{Código Implementado}
+  Nesta seção são apresentados as principais classes desenvolvidas em Python, responsaveis pelo cálculo, equalização e especificacão de histogramas.
+
+  \subsection{Classe \texttt{Histograma}}
+  A figura \ref{fig:classe-histograma} apresenta a classe responsavel por calcular o histograma de uma imagem em escala de cinza, ou de um array de intensidades
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/classe_histograma.png}
+    \caption{Implementação da classe \texttt {Histograma}.}
+    \label{fig:classe-histograma}
+  \end{figure}
+
+  \subsection{Classe \texttt{Equalização}}
+  A figura \ref{fig:classe_equalizacao} apresenta a classe responsavel por calcular a função de transformação e aplicar a equalização de histograma
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/classe_equalização.png}
+    \caption{Implementação da classe \texttt {Equalização}.}
+    \label{fig:classe_equalizacao}
+  \end{figure}
+
+  \subsection{Classe \texttt{Especificação}}
+  A figura \ref{fig:classe-especificacao} apresenta a classe responsavel por ajustar o histograma de uma imagem usando como base um histograma de outra imagem
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/classe_especificação.png}
+    \caption{Implementação da classe \texttt {Especificação}.}
+    \label{fig:classe-especificacao}
+  \end{figure}
+
+  
+  \section{Resultados}
+
+\subsection*{Passo 1 – Leitura e análise da imagem}
+Inicialmente, foi carregada a imagem em escala de cinza (\textit{einstein.jpg}). 
+A Figura \ref{fig:passo1} apresenta a imagem original e o gráfico do histograma 
+de intensidades correspondentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/Figure_einsten.png}
+    \caption{Imagem original \textit{einstein.jpg} e seu histograma de intensidades.}
+    \label{fig:passo1}
+\end{figure}
+
+\subsection*{Passo 2 – Equalização do histograma}
+Em seguida, foi implementado o algoritmo de equalização de histograma. 
+A Figura \ref{fig:passo2} mostra a imagem e histograma equalizado,podemos perceber que equalização aumentou o contraste da Figura \ref{fig:passo1} que ja era alta, o que causou saturação de algumas regiões da imagem, principalmente nas mais escuras e claras
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/Figure_einsten_equal.png}
+    \caption{Imagem \textit{einstein.jpg} equalizada e seu histograma.}
+    \label{fig:passo2}
+\end{figure}
+
+\subsection*{Passo 3 – Especificação do histograma}
+Para o processo de especificação, foi escolhida como referência a imagem 
+\textit{polen.png} que possui baixo contraste. A Figura \ref{fig:passo3} apresenta a imagem alvo e a imagem \textit{einstein.jpg} após a especificação,todas acompanhadas de seus respectivos histogramas, como podemos perceber diferente da Figura \ref{fig:passo1} a figura \textit{polen.jpg} tem um baixo contraste, caracteristica herdada pela imagem de saida da espeficação 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/Figure_polen.png} \\[0.8cm]
+    \includegraphics[width=0.7\textwidth]{figs/Figure_especificada.png}
+    \caption{Imagem Alvo \textit{polen.png} 
+    e imagem resultante da especificação, com seus respectivos histogramas.}
+    \label{fig:passo3}
+\end{figure}
+
+  \section{Conclusão}
+  Respodendo as perguntas levantadas no roteiro do trabalho:
+  \begin{itemize}
+    \item Como a equalização alterou a percepção visual da imagem?
+      \begin{itemize}
+        \item A equalização distribui os tons da imagem aumentando seu contraste, tentando rasterizar essa destribuição o que deixa a imagem mais lavada,cinzenta ou até em alguns casos mais nítida.
+      \end{itemize}
+    \item Em que situações a equalização pode não ser desejável?
+      \begin{itemize}
+        \item Quando a imagem já tem um bom contraste e uma boa distribuição de tons, como visto nas Figuras \ref{fig:passo1} e \ref{fig:passo2} onde a imagem ja tem um bom contraste e após a equalização ela perde um pouco dos detalhes da imagem original.
+      \end{itemize}
+    \item A especificação aproximou bem o histograma da referência? Houve perda de
+contraste ou surgimento de artefatos?
+      \begin{itemize}
+        \item Como percerbido pela analise dos histogramas das Figuras do Passo 3, percebemosque a espeficação aproximou bem o histograma da imagem alvo, e como a imagem \textit{Polen.png} tem um baixo contraste, o histograma especificado tambem tem um baixo contraste, alem de alguns artefatos como bandas e intensidades e regiões artificilmente escuras ou claras.
+      \end{itemize}
+  \end{itemize}
+  \section{Referências}
+  \begin{itemize}
+      \item GONZALEZ, R. C.; WOODS, R. E. \textit{Processamento Digital de Imagens}.
+      Pearson, 3ª edição.
+      \item Documentação oficial das bibliotecas: 
+    \url{https://numpy.org/}, 
+    \url{https://matplotlib.org/}, 
+    \url{https://pillow.readthedocs.io/}.
+\end{itemize}
+
+\end{document}
+
